@@ -3,7 +3,11 @@
 **복식부기 장부 위에 세운 Paper 서버용 경제 플러그인.**
 돈은 생기거나 사라지지 않고 계좌 사이를 이동만 합니다. 그래서 모든 계좌 잔액의 합은 언제나 0이고, 이 불변식 하나로 돈 복사·증발 버그를 언제든 검사할 수 있습니다.
 
-> Kotlin 2.4 · Paper 26.3 · JDK 25 · SQLite(JDBC) · kotlinx.coroutines
+![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
+![Paper](https://img.shields.io/badge/Paper-26.3-F7CF0D)
+![Java](https://img.shields.io/badge/JDK-25-ED8B00?logo=openjdk&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-JDBC-003B57?logo=sqlite&logoColor=white)
+![Coroutines](https://img.shields.io/badge/kotlinx.coroutines-1.11-7F52FF)
 
 ---
 
@@ -102,6 +106,14 @@ paper   명령어, GUI, 이벤트, SQLite 저장소, 설정, 포매터
 ```
 
 화폐 이름, 매입 시세, 보험료, 현상금, 카지노 판돈 같은 수치는 전부 `config.yml`에서 바꿀 수 있습니다.
+
+## 개발 방식
+
+명세를 먼저 쓰고, 그 명세로 구현을 이끕니다.
+
+- **설계 문서가 기준입니다.** 게임 규칙과 결정 이유는 [docs/DESIGN.md](docs/DESIGN.md)에, 코드 규칙과 타입 설계는 [CLAUDE.md](CLAUDE.md)에 먼저 적습니다. 기능은 문서에 합의된 범위와 수치대로 구현합니다.
+- **구현은 AI(Claude Code)와 협업합니다.** 경제 규칙, 계좌 구조, 악용 대응 같은 설계 판단은 직접 내리고, 구현은 설계 문서를 기준으로 AI와 함께 진행합니다.
+- **테스트로 검증합니다.** 장부 불변식(합 = 0), 동적 가격, 정산처럼 틀리면 돈이 새는 부분은 서버 없이 돌아가는 테스트로 확인합니다.
 
 ## 상태
 
